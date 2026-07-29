@@ -7,20 +7,20 @@ private:
 	Node<T>* head;
 	int count;
 public:
-	LinkedList() {
+	LinkedList(){
 		head = nullptr;
 		count = 0;
 	}
-	~LinkedList() {
+	~LinkedList(){
 		clear();
 	}
-	bool isEmpty() const {
+	bool isEmpty() const{
 		return head == nullptr;
 	}
-	int getSize() const {
+	int getSize() const{
 		return count;
 	}
-	void addFirst(const T& value) {
+	void addFirst(const T& value){
 		Node<T>* newNode = new Node<T>(value);
 		newNode->setNext(head);
 		head = newNode;
@@ -28,20 +28,20 @@ public:
 	}
 	void addLast(const T& value) {
 		Node<T>* newNode = new Node<T>(value);
-		if (isEmpty()) {
+		if(isEmpty()){
 			head = newNode;
 		}
-		else {
+		else{
 			Node<T>* temp = head;
-			while (temp->getNext() != nullptr) {
+			while (temp->getNext() != nullptr){
 				temp = temp->getNext();
 			}
 			temp->setNext(newNode);
 		}
 		count++;
 	}
-	bool removeFirst(T& removedValue) {
-		if (isEmpty()) {
+	bool removeFirst(T& removedValue){
+		if (isEmpty()){
 			return false;
 		}
 		Node<T>* nodeToDelete = head;
@@ -51,11 +51,11 @@ public:
 		count--;
 		return true;
 	}
-	bool remove(const T& value) {
-		if (isEmpty()) {
+	bool remove(const T& value){
+		if (isEmpty()){
 			return false;
 		}
-		if (head->getItem() == value) {
+		if (head->getItem() == value){
 			Node<T>* nodeToDelete = head;
 			head = head->getNext();
 			delete nodeToDelete;
@@ -76,29 +76,29 @@ public:
 		}
 		return false;
 	}
-	bool contains(const T& value) const {
+	bool contains(const T& value) const{
 		Node<T>* temp = head;
-		while (temp != nullptr) {
-			if (temp->getItem() == value) {
+		while (temp != nullptr){
+			if (temp->getItem() == value){
 				return true;
 			}
 			temp = temp->getNext();
 		}
 		return false;
 	}
-	bool getEntry(int position, T& value) const {
-		if (position < 0 || position >= count) {
+	bool getEntry(int position, T& value) const{
+		if (position < 0 || position >= count){
 			return false;
 		}
 		Node<T>* temp = head;
-		for (int i = 0; i < position; i++) {
+		for (int i = 0; i < position; i++){
 			temp = temp->getNext();
 		}
 		value = temp->getItem();
 		return true;
 	}
 	void clear() {
-		while (head != nullptr) {
+		while (head != nullptr){
 			Node<T>* nodeToDelete = head;
 			head = head->getNext();
 			delete nodeToDelete;
