@@ -1,6 +1,7 @@
 #pragma once
 #include "Node.h"
 template <typename T>
+#pragma once
 class LinkedList {
 private:
 	Node<T>* head;
@@ -8,19 +9,19 @@ private:
 public:
 	LinkedList() {
 		head = nullptr;
-		conunt = 0;
+		count = 0;
 	}
 	~LinkedList() {
 		clear();
 	}
-	bool isEmpty() {
+	bool isEmpty() const {
 		return head == nullptr;
 	}
-	bool getSize() {
+	int getSize() const {
 		return count;
 	}
 	void addFirst(const T& value) {
-		Node<T>* newNode = newNode<T>(value);
+		Node<T>* newNode = new Node<T>(value);
 		newNode->setNext(head);
 		head = newNode;
 		count++;
@@ -29,14 +30,14 @@ public:
 		Node<T>* newNode = new Node<T>(value);
 		if (isEmpty()) {
 			head = newNode;
-			count++;
-			return;
 		}
-		Node<T>* temp = head;
-		while (temp->getNext() != nullptr) {
-			temp = temp->getNext();
+		else {
+			Node<T>* temp = head;
+			while (temp->getNext() != nullptr) {
+				temp = temp->getNext();
+			}
+			temp->setNext(newNode);
 		}
-		temp->setNext(newNode);
 		count++;
 	}
 	bool removeFirst(T& removedValue) {
@@ -62,7 +63,7 @@ public:
 			return true;
 		}
 		Node<T>* previous = head;
-		Node<T>* current = head->getNext;
+		Node<T>* current = head->getNext();
 		while (current != nullptr) {
 			if (current->getItem() == value) {
 				previous->setNext(current->getNext());
@@ -91,9 +92,9 @@ public:
 		}
 		Node<T>* temp = head;
 		for (int i = 0; i < position; i++) {
-			temp = temp->getItem();
+			temp = temp->getNext();
 		}
-		value = value->getItem();
+		value = temp->getItem();
 		return true;
 	}
 	void clear() {

@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="ClinicScheduling/ClinicScheduling.vcxproj" />
+  <Project Path="ClinicScheduling/ClinicScheduling.vcxproj" Id="96d91c57-b67a-4ecb-b92c-35f2ce6d4713" />
 </Solution>
