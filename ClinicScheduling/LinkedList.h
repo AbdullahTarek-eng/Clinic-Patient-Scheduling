@@ -1,7 +1,6 @@
 #pragma once
 #include "Node.h"
 template <typename T>
-#pragma once
 class LinkedList {
 private:
 	Node<T>* head;
@@ -26,7 +25,7 @@ public:
 		head = newNode;
 		count++;
 	}
-	void addLast(const T& value) {
+	void addLast(const T& value){
 		Node<T>* newNode = new Node<T>(value);
 		if(isEmpty()){
 			head = newNode;
@@ -104,5 +103,27 @@ public:
 			delete nodeToDelete;
 		}
 		count = 0;
+	}
+	bool insertAt(int position, const T& value) {
+		if (position<0 || position > count) {
+			return false;
+		}
+		if (position == 0) {
+			addFirst(value);
+			return true;
+		}
+		if (position == count) {
+			addLast(value);
+			return true;
+		}
+		Node<T>* temp = head;
+		for (int i = 0; i < position - 1; i++) {
+			temp = temp->getNext();
+		}
+		Node<T>* newNode = new Node<T>(value);
+		newNode->setNext(temp->getNext());
+		temp->setNext(newNode);
+		count++;
+		return true;
 	}
 };
