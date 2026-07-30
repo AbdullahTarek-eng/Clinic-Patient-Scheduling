@@ -9,10 +9,10 @@ public:
 		item = value;
 		next = nullptr;
 	}
-	setItem(const T& value) {
+	void setItem(const T& value) {
 		item = value;
 	}
-	getItem() const {
+	T getItem() const {
 		return item;
 	}
 	void setNext(Node<T>* nextNode) {

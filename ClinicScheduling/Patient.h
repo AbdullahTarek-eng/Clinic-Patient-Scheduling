@@ -1,41 +1,67 @@
 #pragma once
-#include <string>
-using namespace std;
-class Patient{
+class Patient {
 private:
-	string patientName;
-	int patientAge;
-	int patientSeverity;
-	string patientSex;
+	int patientID;
+	char patientType;
+	int checkInTime;
+	int branchNumber;
+	int numberOfTests;
+	int waitingTime;
+	int visitTime;
+	int finishTime;
+	bool automaticallyEscalated;
 public:
-	Patient(const string& nameValue, int ageValue, int severityValue, const string& sexValue){
-		patientName = nameValue;
-		patientAge = ageValue;
-		patientSeverity = severityValue;
-		patientSex = sexValue;
+	Patient(int idValue, char typeValue, int checkInValue, int branchValue, int testsValue) {
+		patientID = idValue;
+		patientType = typeValue;
+		checkInTime = checkInValue;
+		branchNumber = branchValue;
+		numberOfTests = testsValue;
+		waitingTime = 0;
+		visitTime = 0;
+		finishTime = 0;
+		automaticallyEscalated = false;
 	}
-	string getName() const{
-		return patientName;
+	int getID() const {
+		return patientID;
 	}
-	int getAge() const{
-		return patientAge;
+	char getType() const {
+		return patientType;
 	}
-	int getSeverity() const{
-		return patientSeverity;
+	int getCheckInTime() const {
+		return checkInTime;
 	}
-	string getSex() const{
-		return patientSex;
+	int getBranchNumber() const {
+		return branchNumber;
 	}
-	void setName(const string& nameValue){
-		patientName = nameValue;
+	int getNumberOfTests() const {
+		return numberOfTests;
 	}
-	void setAge(int ageValue){
-		patientAge = ageValue;
+	int getWaitingTime() const {
+		return waitingTime;
 	}
-	void setSeverity(int severityValue){
-		patientSeverity = severityValue;
+	int getVisitTime() const {
+		return visitTime;
 	}
-	void setSex(const string& sexValue){
-		patientSex = sexValue;
+	int getFinishTime() const {
+		return finishTime;
+	}
+	bool isAutomaticallyEscalated() const {
+		return automaticallyEscalated;
+	}
+	void setType(char typeValue) {
+		patientType = typeValue;
+	}
+	void setWaitingTime(int timeValue) {
+		waitingTime = timeValue;
+	}
+	void setVisitTime(int timeValue) {
+		visitTime = timeValue;
+	}
+	void setFinishTime(int timeValue) {
+		finishTime = timeValue;
+	}
+	void setAutomaticallyEscalated(bool value) {
+		automaticallyEscalated = value;
 	}
 };

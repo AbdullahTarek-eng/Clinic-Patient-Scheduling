@@ -1,17 +1,17 @@
 #pragma once
 #include "LinkedList.h"
-template <typename T>
+template<typename T>
 class LinkedQueue {
 private:
 	LinkedList<T> list;
 public:
-	bool isEmpty() const{
+	bool isEmpty() const {
 		return list.isEmpty();
 	}
 	int getSize() const {
 		return list.getSize();
 	}
-	void enqueue(const T& value){
+	void enqueue(const T& value) {
 		list.addLast(value);
 	}
 	bool dequeue(T& removedValue) {

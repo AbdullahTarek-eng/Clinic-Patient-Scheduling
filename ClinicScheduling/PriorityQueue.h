@@ -1,30 +1,73 @@
 #pragma once
 #include "LinkedList.h"
-template <typename T>
+template<typename T>
+class PriorityItem {
+private:
+	T value;
+	int priority;
+public:
+	PriorityItem() {
+		value = T();
+		priority = 0;
+	}
+	PriorityItem(const T& newValue, int newPriority) {
+		value = newValue;
+		priority = newPriority;
+	}
+	T getValue() const {
+		return value;
+	}
+	int getPriority() const {
+		return priority;
+	}
+};
+template<typename T>
 class PriorityQueue {
 private:
-	LinkedList<Patient*> list;
+	LinkedList<PriorityItem<T>> list;
 public:
 	bool isEmpty() const {
 		return list.isEmpty();
 	}
-	int getSize() {
+	int getSize() const {
 		return list.getSize();
 	}
-	void enqueue(Patient* patient) {
+	void enqueue(const T& value, int priority) {
+		PriorityItem<T> newItem(value, priority);
+		PriorityItem<T> currentItem;
 		int position = 0;
-		Patient* currentPatient = nullptr;
 		while (position < list.getSize()) {
-			list.getEntry(position, currentPatient);
-			if (patient->getSeverity() > currentPatient->getSeverity()) {
+			list.getEntry(position, currentItem);
+			if (priority > currentItem.getPriority()) {
 				break;
 			}
 			position++;
 		}
-		list.insertAt(position, patient);
+		list.insertAt(position, newItem);
 	}
-	bool dequeue(Patient*& frontPatient) const {
-		return list.getEntry(0, frontPatient);
+	bool dequeue(T& removedValue) {
+		PriorityItem<T> removedItem;
+		if (!list.removeFirst(removedItem)) {
+			return false;
+		}
+		removedValue = removedItem.getValue();
+		return true;
+	}
+	bool peek(T& frontValue) const {
+		PriorityItem<T> frontItem;
+		if (!list.getEntry(0, frontItem)) {
+			return false;
+		}
+		frontValue = frontItem.getValue();
+		return true;
+	}
+	bool peekPriority(int& frontPriority) const {
+		PriorityItem<T> frontItem;
+		if (!list.getEntry(0, frontItem)) {
+			return false;
+		}
+		frontPriority = frontItem.getPriority();
+		return true;
 	}
 	void clear() {
 		list.clear();
