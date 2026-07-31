@@ -25,4 +25,7 @@ public:
 	void clear() {
 		list.clear();
 	}
+	void printAll() {
+		list.printAll();
+	}
 };

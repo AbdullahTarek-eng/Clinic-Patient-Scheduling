@@ -2,10 +2,10 @@
 using namespace std;
 #include"LinkedQueue.h"
 int main() {
-	LinkedList<int> L;
-	L.addLast(1);
-	L.addLast(10);
-	L.addLast(100);
-	L.addLast(1000);
+	LinkedQueue<int> L;
+	L.enqueue(1);
+	L.enqueue(10);
+	L.enqueue(100);
+	L.enqueue(1000);
 	L.printAll();
 }
