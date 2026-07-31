@@ -5,6 +5,8 @@ class LinkedQueue {
 private:
 	LinkedList<T> list;
 public:
+	LinkedQueue() {}
+	~LinkedQueue() { clear(); }
 	bool isEmpty() const {
 		return list.isEmpty();
 	}

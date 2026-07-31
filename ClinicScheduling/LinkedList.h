@@ -126,6 +126,15 @@ public:
 		}
 		count = 0;
 	}
-	 
+	void printAll() {
+		if (head == nullptr) {
+			return;
+		}
+		Node<T> *temp = head;
+		while (temp != nullptr) {
+			cout << temp->getItem() << " ";
+			temp = temp->getNext();
+		}
+	}
 
 };
