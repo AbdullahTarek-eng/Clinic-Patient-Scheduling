@@ -21,10 +21,12 @@ public:
 	int getTest() const { return test; }
 };
 class LeaveEvent :public Event {
-	LeaveEvent(int id, int currentTime, int bid, int tests) :Event('L', currentTime, id){
+public:
+	LeaveEvent(char t, int id, int currentTime) :Event(t, currentTime, id){
 	}
 };
 class UrgentEvent :public Event {
-	UrgentEvent	(int id, int currentTime, int bid, int tests) :Event('L', currentTime, id){
+public:
+	UrgentEvent	(char t, int id, int currentTime) :Event(t, currentTime, id){
 	}
 };
