@@ -1,4 +1,5 @@
 #pragma once
+
 class Patient {
 private:
 	int patientID;
@@ -10,58 +11,23 @@ private:
 	int visitTime;
 	int finishTime;
 	bool automaticallyEscalated;
+
 public:
-	Patient(int idValue, char typeValue, int checkInValue, int branchValue, int testsValue) {
-		patientID = idValue;
-		patientType = typeValue;
-		checkInTime = checkInValue;
-		branchNumber = branchValue;
-		numberOfTests = testsValue;
-		waitingTime = 0;
-		visitTime = 0;
-		finishTime = 0;
-		automaticallyEscalated = false;
-	}
-	int getID() const {
-		return patientID;
-	}
-	char getType() const {
-		return patientType;
-	}
-	int getCheckInTime() const {
-		return checkInTime;
-	}
-	int getBranchNumber() const {
-		return branchNumber;
-	}
-	int getNumberOfTests() const {
-		return numberOfTests;
-	}
-	int getWaitingTime() const {
-		return waitingTime;
-	}
-	int getVisitTime() const {
-		return visitTime;
-	}
-	int getFinishTime() const {
-		return finishTime;
-	}
-	bool isAutomaticallyEscalated() const {
-		return automaticallyEscalated;
-	}
-	void setType(char typeValue) {
-		patientType = typeValue;
-	}
-	void setWaitingTime(int timeValue) {
-		waitingTime = timeValue;
-	}
-	void setVisitTime(int timeValue) {
-		visitTime = timeValue;
-	}
-	void setFinishTime(int timeValue) {
-		finishTime = timeValue;
-	}
-	void setAutomaticallyEscalated(bool value) {
-		automaticallyEscalated = value;
-	}
+	Patient(int idValue, char typeValue, int checkInValue, int branchValue, int testsValue);
+
+	int getID() const;
+	char getType() const;
+	int getCheckInTime() const;
+	int getBranchNumber() const;
+	int getNumberOfTests() const;
+	int getWaitingTime() const;
+	int getVisitTime() const;
+	int getFinishTime() const;
+	bool isAutomaticallyEscalated() const;
+
+	void setType(char typeValue);
+	void setWaitingTime(int timeValue);
+	void setVisitTime(int timeValue);
+	void setFinishTime(int timeValue);
+	void setAutomaticallyEscalated(bool value);
 };
