@@ -161,7 +161,7 @@
     <ClInclude Include="Node.h" />
     <ClInclude Include="Patient.h" />
     <ClInclude Include="PriorityQueue.h" />
-    <ClInclude Include="Regi\RegularPatientManager.h" />
+    <ClInclude Include="RegularPatientManager.h" />
     <ClInclude Include="Scheduler.h" />
     <ClInclude Include="SimulationEngine.h" />
   </ItemGroup>

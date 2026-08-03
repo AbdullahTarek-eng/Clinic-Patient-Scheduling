@@ -72,6 +72,9 @@
     <ClCompile Include="SimulationEngine.cpp">
       <Filter>Source Files\Simulation</Filter>
     </ClCompile>
+    <ClCompile Include="RegularPatientManager.cpp">
+      <Filter>Source Files\Entities</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Node.h">
@@ -109,6 +112,9 @@
     </ClInclude>
     <ClInclude Include="EventProcessor.h">
       <Filter>Header Files\EventManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="RegularPatientManager.h">
+      <Filter>Header Files\Entities</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
