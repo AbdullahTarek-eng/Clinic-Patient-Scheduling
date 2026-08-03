@@ -1,4 +1,3 @@
-#include <iostream>
 #include "RegularPatientManager.h"
 #include "Branch.h"
 #include "Patient.h"
