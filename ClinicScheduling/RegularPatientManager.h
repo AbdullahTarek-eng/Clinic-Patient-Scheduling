@@ -1,6 +1,4 @@
 #pragma once
-#pragma once
-
 class Branch;
 class Patient;
 

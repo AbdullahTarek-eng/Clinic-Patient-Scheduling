@@ -1,9 +1,9 @@
 #include <iostream>
-using std::cout;
 #include "RegularPatientManager.h"
 #include "Branch.h"
 #include "Patient.h"
 #include "PriorityQueue.h"
+
 int RegularPatientManager::calculatePriority(const Patient* patient) const{
     if (patient == nullptr){
         return 0;
