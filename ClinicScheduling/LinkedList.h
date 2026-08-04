@@ -1,6 +1,6 @@
 #pragma once
+#include <iostream>
 #include "Node.h"
-using namespace std;
 template<typename T>
 class LinkedList {
 private:
@@ -133,7 +133,7 @@ public:
 		}
 		Node<T> *temp = head;
 		while (temp != nullptr) {
-			cout << temp->getItem() << " ";
+			std::cout << temp->getItem() << " ";
 			temp = temp->getNext();
 		}
 	}
