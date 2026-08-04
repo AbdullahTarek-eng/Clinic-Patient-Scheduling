@@ -2,7 +2,7 @@
 class Branch;
 class Patient;
 
-class RegularPatientManager{
+class RegularPatientManager {
 private:
     int calculatePriority(const Patient* patient) const;
 public:
@@ -10,8 +10,8 @@ public:
     bool addRegularPatient(Branch* branch, Patient* patient);
     Patient* peekNextRegularPatient(Branch* branch) const;
     Patient* removeNextRegularPatient(Branch* branch);
-    Patient* removeRegularPatientByID(Branch* branch,int patientID);
-    Patient* escalateRegularPatient(Branch* branch,int patientID,bool automatic);
-    int automaticallyEscalate(Branch* branch,int currentTime,int autoEscalationLimit);
-    void updatePatientTimes(Patient* patient,int assignmentTime,int visitDuration) const;
+    Patient* removeRegularPatientByID(Branch* branch, int patientID);
+    Patient* escalateRegularPatient(Branch* branch, int patientID, bool automatic);
+    int automaticallyEscalate(Branch* branch, int currentTime, int autoEscalationLimit);
+    void updatePatientTimes(Patient* patient, int assignmentTime, int visitDuration) const;
 };
