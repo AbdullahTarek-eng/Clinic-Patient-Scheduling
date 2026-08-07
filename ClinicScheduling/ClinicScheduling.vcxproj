@@ -144,6 +144,7 @@
     <ClCompile Include="Event.cpp" />
     <ClCompile Include="EventProcessor.cpp" />
     <ClCompile Include="FileManager.cpp" />
+    <ClCompile Include="GUI.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="Patient.cpp" />
     <ClCompile Include="RegularPatientManager.cpp" />
@@ -156,6 +157,7 @@
     <ClInclude Include="Event.h" />
     <ClInclude Include="EventProcessor.h" />
     <ClInclude Include="FileManager.h" />
+    <ClInclude Include="GUI.h" />
     <ClInclude Include="LinkedList.h" />
     <ClInclude Include="LinkedQueue.h" />
     <ClInclude Include="Node.h" />
