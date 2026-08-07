@@ -106,7 +106,7 @@ void EventProcessor::handleUrgent(UrgentEvent* e)
         return;
     }
 
-    // Manual escalation (automatic = false) from a Urgent (U) event.
+    
     regularManager->escalateRegularPatient(branch, patient->getID(), false);
 }
 
