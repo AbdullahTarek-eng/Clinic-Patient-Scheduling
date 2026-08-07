@@ -1,4 +1,8 @@
 #include "SimulationEngine.h"
+#include "iostream"
+
+using namespace std;
+
 
 
 SimulationEngine::SimulationEngine(int setup, int wrapup, int seniorTestDuration, int juniorTestDuration, int autoEscalation, LinkedQueue<Event*>*eventQueue, int startTime)
@@ -16,6 +20,8 @@ SimulationEngine::SimulationEngine(int setup, int wrapup, int seniorTestDuration
     autoEscalationLimit = autoEscalation;
     events = eventQueue;
     eventProcessor = new EventProcessor(events, &scheduler, &regularManager);
+    //bonus1
+    interactiveMode = false;
 }
 
 
@@ -381,12 +387,98 @@ bool SimulationEngine::runOneTimeStep()
 
 void SimulationEngine::run()
 {
-    while (!finished)
+    while (!finished) {
+
         runOneTimeStep();
+
+
+        //bonus1
+        if (interactiveMode)
+        {
+            printSimulationState();
+            waitForNextStep();
+        }
+
+    }
 }
 
 
 Scheduler& SimulationEngine::getScheduler()
 {
     return scheduler;
+}
+
+//Bonus 1
+void SimulationEngine::setInteractiveMode(bool mode)
+{
+    interactiveMode = mode;
+}
+
+//bonus1
+void SimulationEngine::waitForNextStep() const
+{
+    if (interactiveMode)
+    {
+        cout << "Press ENTER to continue...";
+        cin.get();
+    }
+}
+
+//bonus1
+void SimulationEngine::printSimulationState() const
+{
+    cout << "\n=============================================\n";
+    cout << "Current Time: " << currentTime << endl;
+    cout << "=============================================\n";
+
+    for (int i = 0; i < branches.getSize(); i++)
+    {
+        Branch* branch = nullptr;
+        branches.getEntry(i, branch);
+
+        if (branch == nullptr)
+            continue;
+
+        cout << "\nBranch " << branch->get_Branchnumber() << endl;
+        cout << "---------------------------------------------" << endl;
+
+        branch->printDoctors(currentTime);
+
+        cout << endl;
+        branch->printEmergencyQueue();
+        branch->printRegularQueue();
+    }
+
+    cout << "\n---------------------------------------------" << endl;
+    cout << "Patients Currently In Visit" << endl;
+
+    if (activeVisits.isEmpty())
+    {
+        cout << "None" << endl;
+    }
+    else
+    {
+        for (int i = 0; i < activeVisits.getSize(); i++)
+        {
+            VisitRecord* visit = nullptr;
+            activeVisits.getEntry(i, visit);
+
+            if (visit == nullptr)
+                continue;
+
+            cout << "Patient "
+                 << visit->patient->getID()
+                 << " --> Doctor "
+                 << visit->doctor->getDoctorID()
+                 << " (Ends at "
+                 << visit->finishTime
+                 << ")" << endl;
+        }
+    }
+
+    cout << "\n---------------------------------------------" << endl;
+    cout << "Completed Patients : "
+         << completedPatients.getSize() << endl;
+
+    cout << "=============================================\n";
 }

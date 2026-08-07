@@ -33,4 +33,9 @@ public:
 
     Patient* removeNextEmergencyPatient();
     Patient* removeNextRegularPatient();
+
+    //////////
+    void printDoctors(int currentTime) const;
+    void printEmergencyQueue() const;
+    void printRegularQueue() const;
 };

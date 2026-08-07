@@ -75,6 +75,9 @@ private:
     void startVisit(Patient* patient, Doctor* doctor);
 
     bool hasPendingWork() const;
+    
+    //bonus 1
+    bool interactiveMode;
 
 public:
 
@@ -109,4 +112,12 @@ public:
     void run();
 
     Scheduler& getScheduler();
+
+
+    //Bonus 1
+    void setInteractiveMode(bool mode);
+
+    void printSimulationState() const;
+
+    void waitForNextStep() const;
 };

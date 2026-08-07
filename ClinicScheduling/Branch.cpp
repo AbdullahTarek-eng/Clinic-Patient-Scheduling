@@ -1,4 +1,7 @@
 #include "Branch.h"
+#include "iostream"
+
+using namespace std;
 
 
 Branch::Branch(int n)
@@ -157,4 +160,87 @@ bool Branch::removeEmergencyPatientByID(int patientID)
     }
 
     return removed;
+}
+
+//bounus1
+void Branch::printEmergencyQueue() const
+{
+    cout << "Emergency Queue: ";
+
+    if (emergencyWaiting.isEmpty())
+    {
+        cout << "Empty";
+    }
+    else
+    {
+        emergencyWaiting.printAll();
+    }
+
+    cout << endl;
+}
+
+//bounus1
+void Branch::printRegularQueue() const
+{
+    cout << "Regular Queue: ";
+
+    if (regularWaiting.isEmpty())
+    {
+        cout << "Empty";
+    }
+    else
+    {
+        regularWaiting.printAll();
+    }
+
+    cout << endl;
+}
+
+//bonus1
+void Branch::printDoctors(int currentTime) const
+{
+    cout << "Doctors:" << endl;
+
+    for (int i = 0; i < doctors.getSize(); i++)
+    {
+        Doctor* doctor = nullptr;
+        doctors.getEntry(i, doctor);
+
+        if (doctor == nullptr)
+            continue;
+
+        cout << "Dr ";
+
+        if (doctor->getSpecialization() == SENIOR)
+            cout << "S";
+        else
+            cout << "J";
+
+        cout << doctor->getDoctorID() << " : ";
+
+        if (currentTime < doctor->getShiftStartTime())
+        {
+            cout << "Shift Not Started";
+        }
+        else if (doctor->isOnBreak())
+        {
+            cout << "On Break";
+        }
+        else if (doctor->isBusy())
+        {
+            cout << "Busy";
+
+            if (doctor->getCurrentPatient() != nullptr)
+            {
+                cout << " with Patient "
+                    << doctor->getCurrentPatient()->getID();
+            }
+        }
+        else
+        {
+            cout << "Free";
+        }
+
+        cout << endl;
+    }
 }

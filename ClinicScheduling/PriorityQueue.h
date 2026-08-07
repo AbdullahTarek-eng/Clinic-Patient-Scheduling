@@ -72,4 +72,19 @@ public:
 	void clear() {
 		list.clear();
 	}
+
+	//bonus1
+	void printAll() const
+	{
+		for (int i = 0; i < list.getSize(); i++)
+		{
+			PriorityItem<T> item;
+			list.getEntry(i, item);
+
+			std::cout << item.getValue()->getID();
+
+			if (i != list.getSize() - 1)
+				std::cout << " ";
+		}
+	}
 };

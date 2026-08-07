@@ -25,7 +25,18 @@ public:
 	void clear() {
 		list.clear();
 	}
-	void printAll() {
-		list.printAll();
+	////////////////
+	void printAll() const
+	{
+		for (int i = 0; i < list.getSize(); i++)
+		{
+			T item;
+			list.getEntry(i, item);
+
+			std::cout << item->getID();
+
+			if (i != list.getSize() - 1)
+				std::cout << " ";
+		}
 	}
 };
