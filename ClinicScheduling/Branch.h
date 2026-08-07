@@ -21,6 +21,7 @@ public:
 	int  get_NumEmergencyWaiting()const;
 	bool isEmergencyWaitingEmpty() const;
 	bool isRegularWaitingEmpty() const;
+	bool removeEmergencyPatientByID(int patientID);
 	Patient* peekNextEmergencyPatient();
 	Patient* peekNextRegularPatient();
 	Patient* removeNextEmergencyPatient();

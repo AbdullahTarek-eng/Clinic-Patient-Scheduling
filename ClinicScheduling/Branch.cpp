@@ -66,3 +66,31 @@ Patient* Branch::peekNextRegularPatient()
 
     return nullptr;
 }
+bool Branch::removeEmergencyPatientByID(int patientID)
+{
+    LinkedQueue<Patient*> tempQueue;
+
+    Patient* patient = nullptr;
+    bool removed = false;
+
+    while (!emergencyWaiting.isEmpty())
+    {
+        emergencyWaiting.dequeue(patient);
+
+        if (!removed && patient->getID() == patientID)
+        {
+            removed = true;
+            continue; // Skip this patient
+        }
+
+        tempQueue.enqueue(patient);
+    }
+
+    while (!tempQueue.isEmpty())
+    {
+        tempQueue.dequeue(patient);
+        emergencyWaiting.enqueue(patient);
+    }
+
+    return removed;
+}

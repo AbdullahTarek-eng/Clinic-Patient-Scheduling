@@ -4,7 +4,9 @@ Event::Event(char t, int time, int pid)
     : timestamp(time), type(t), patientId(pid)
 {
 }
-
+Event::~Event()
+{ 
+}
 int Event::getStamp() const
 {
     return timestamp;
@@ -19,7 +21,6 @@ int Event::getPatientId() const
 {
     return patientId;
 }
-
 CheckInEvent::CheckInEvent(char t, char pt, int id,
     int currentTime, int bid, int tests)
     : Event(t, currentTime, id),
