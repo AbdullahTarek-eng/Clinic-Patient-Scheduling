@@ -9,6 +9,16 @@ EventProcessor::EventProcessor(LinkedQueue<Event*>* q,
     regularManager = rm;
 }
 
+EventProcessor::~EventProcessor()
+{
+    Patient* patient = nullptr;
+
+    while (allPatients.removeFirst(patient))
+    {
+        delete patient;
+    }
+}
+
 Patient* EventProcessor::findPatientById(int id) const
 {
     Patient* current;
@@ -25,27 +35,7 @@ Patient* EventProcessor::findPatientById(int id) const
 
     return nullptr;
 }
-EventProcessor::~EventProcessor()
 
-{
-    
-    Patient * patient = nullptr;
-    
-
-        
-    while (allPatients.getSize() > 0)
-            
-    {
-            
-            allPatients.getEntry(0, patient);
-            
-            allPatients.remove(0);
-            
-
-               
-            delete patient;
-    }
-}
 void EventProcessor::handleCheckIn(CheckInEvent* e)
 {
     Patient* newPatient = new Patient(
@@ -150,8 +140,8 @@ void EventProcessor::processEvents(int currentTime)
         default:
             break;
         }
+
         delete e;
         e = nullptr;
     }
-     
 }

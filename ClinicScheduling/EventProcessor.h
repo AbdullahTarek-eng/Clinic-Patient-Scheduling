@@ -25,8 +25,8 @@ private:
     void handleUrgent(UrgentEvent* e);
 
 public:
-    EventProcessor(LinkedQueue<Event*>* q,Scheduler* s,RegularPatientManager* rm);
+    EventProcessor(LinkedQueue<Event*>* q, Scheduler* s, RegularPatientManager* rm);
     ~EventProcessor();
-    bool removeEmergencyPatientByID(int patientID);
+
     void processEvents(int currentTime);
 };
