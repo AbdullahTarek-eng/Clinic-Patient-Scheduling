@@ -1,0 +1,18 @@
+FT ID CT WT VT
+13 1 1 0 12
+14 3 2 0 12
+21 6 5 0 16
+22 8 8 0 14
+24 7 6 0 18
+26 2 1 1 24
+27 4 3 10 14
+34 9 10 14 10
+38 5 5 21 12
+39 10 20 7 12
+Patients: 10 [Emergency: 3, Regular: 7]
+Branches: 3
+Branch 1: Doctors: 2 [Senior: 1, Junior: 1]
+Branch 2: Doctors: 1 [Senior: 1, Junior: 0]
+Branch 3: Doctors: 3 [Senior: 1, Junior: 2]
+Avg Wait = 5.30, Avg Visit = 14.40
+Auto-escalated: 14.29%

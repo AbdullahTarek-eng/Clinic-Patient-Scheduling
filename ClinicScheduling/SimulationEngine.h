@@ -1,123 +1,145 @@
 #pragma once
+
 #include "Scheduler.h"
 #include "EventProcessor.h"
 #include "RegularPatientManager.h"
 #include "LinkedQueue.h"
+#include "LinkedList.h"
 #include "Event.h"
 
-class SimulationEngine
-{
+class FileManager;
+
+class SimulationEngine{
 private:
+	struct VisitRecord{
+		Doctor* doctor;
+		Patient* patient;
+		int finishTime;
 
-    struct VisitRecord
-    {
-        Doctor* doctor;
-        Patient* patient;
-        int finishTime;
+		VisitRecord(Doctor* d,Patient* p,int finish){
+			doctor=d;
+			patient=p;
+			finishTime=finish;
+		}
+	};
 
-        VisitRecord(Doctor* d, Patient* p, int finish)
-        {
-            doctor = d;
-            patient = p;
-            finishTime = finish;
-        }
-    };
+	struct BreakRecord{
+		Doctor* doctor;
+		int finishTime;
 
-    struct BreakRecord
-    {
-        Doctor* doctor;
-        int finishTime;
+		BreakRecord(Doctor* d,int finish){
+			doctor=d;
+			finishTime=finish;
+		}
+	};
 
-        BreakRecord(Doctor* d, int finish)
-        {
-            doctor = d;
-            finishTime = finish;
-        }
-    };
+	struct TransferRecord{
+		Patient* patient;
+		Doctor* doctor;
+		int destinationBranch;
+		int arrivalTime;
 
-    int currentTime;
-    bool finished;
+		TransferRecord(Patient* p,Doctor* d,int branch,int arrival){
+			patient=p;
+			doctor=d;
+			destinationBranch=branch;
+			arrivalTime=arrival;
+		}
+	};
 
-    int setupDuration;
-    int wrapupDuration;
-    int seniorPerTest;
-    int juniorPerTest;
-    int autoEscalationLimit;
+	int currentTime;
+	bool finished;
 
-    LinkedList<Branch*> branches;
+	int setupDuration;
+	int wrapupDuration;
+	int seniorPerTest;
+	int juniorPerTest;
+	int autoEscalationLimit;
 
-    Scheduler scheduler;
+	int totalAutoEscalated;
 
-    LinkedQueue<Event*>* events;
+	LinkedList<Branch*> branches;
 
-    RegularPatientManager regularManager;
+	Scheduler scheduler;
 
-    EventProcessor* eventProcessor;
+	LinkedQueue<Event*>* events;
 
-    LinkedList<VisitRecord*> activeVisits;
+	RegularPatientManager regularManager;
 
-    LinkedList<BreakRecord*> activeBreaks;
+	EventProcessor* eventProcessor;
 
-    LinkedList<Patient*> completedPatients;
+	FileManager* fileManager;
 
-    int calculateVisitDuration(Patient* patient, Doctor* doctor) const;
+	LinkedList<VisitRecord*> activeVisits;
+	LinkedList<BreakRecord*> activeBreaks;
+	LinkedList<TransferRecord*> activeTransfers;
+	LinkedList<Patient*> completedPatients;
 
-    void processFinishedVisits();
+	int calculateVisitDuration(Patient* patient,Doctor* doctor)const;
 
-    void processFinishedBreaks();
+	void processFinishedVisits();
+	void processFinishedBreaks();
+	void processFinishedTransfers();
 
-    void automaticallyEscalatePatients();
+	void automaticallyEscalatePatients();
+	void processSmartTransfers();
 
-    void assignWaitingPatients();
+	void assignWaitingPatients();
+	void assignPatientsInBranch(Branch* branch);
+	void startVisit(Patient* patient,Doctor* doctor);
 
-    void assignPatientsInBranch(Branch* branch);
+	Doctor* findNearestTransferDoctor(Patient* patient,Branch* currentBranch,int& destinationBranch)const;
 
-    void startVisit(Patient* patient, Doctor* doctor);
+	bool hasPendingWork()const;
 
-    bool hasPendingWork() const;
-    
-    //bonus 1
-    bool interactiveMode;
+	bool interactiveMode;
 
 public:
+	SimulationEngine(
+		int setup,
+		int wrapup,
+		int seniorTestDuration,
+		int juniorTestDuration,
+		int autoEscalation,
+		LinkedQueue<Event*>* eventQueue,
+		int startTime=0
+	);
 
-    SimulationEngine(int setup, int wrapup, int seniorTestDuration, int juniorTestDuration, int autoEscalation, LinkedQueue<Event*>* eventQueue, int startTime = 0);
+	~SimulationEngine();
 
-    ~SimulationEngine();
+	bool addBranch(Branch* branch);
 
-    bool addBranch(Branch* branch);
+	int getNumberOfBranches()const;
+	Branch* getBranchAt(int index)const;
+	Branch* getBranchByNumber(int branchNumber)const;
 
-    int getNumberOfBranches() const;
+	int getCurrentTime()const;
 
-    Branch* getBranchAt(int index) const;
+	bool setCurrentTime(int timeValue);
+	bool advanceTime(int steps=1);
 
-    Branch* getBranchByNumber(int branchNumber) const;
+	bool isFinished()const;
+	void setFinished(bool state);
 
-    int getCurrentTime() const;
+	int getCompletedCount()const;
+	Patient* getCompletedPatientAt(int index)const;
 
-    bool setCurrentTime(int timeValue);
+	int getActiveVisitCount()const;
+	Patient* getActiveVisitPatientAt(int index)const;
 
-    bool advanceTime(int steps = 1);
+	int getVisitFinishTime(Doctor* doctor)const;
+	int getBreakFinishTime(Doctor* doctor)const;
 
-    bool isFinished() const;
+	int getTotalAutoEscalated()const;
 
-    void setFinished(bool state);
+	void setFileManager(FileManager* manager);
 
-    int getCompletedCount() const;
+	bool runOneTimeStep();
+	void run();
 
-    Patient* getCompletedPatientAt(int index) const;
+	Scheduler& getScheduler();
 
-    bool runOneTimeStep();
-
-    void run();
-
-    Scheduler& getScheduler();
-
-
-    //Bonus 1
-    void setInteractiveMode(bool mode);
-
-    void printSimulationState() const;
-
-    void waitForNextStep() const;
+	void setInteractiveMode(bool mode);
+	void printSimulationState()const;
+	void waitForNextStep()const;
 };

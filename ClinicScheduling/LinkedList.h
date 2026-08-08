@@ -127,7 +127,7 @@ public:
 		}
 		count = 0;
 	}
-	void printAll() {
+	void printAll() const {
 		if (head == nullptr) {
 			return;
 		}

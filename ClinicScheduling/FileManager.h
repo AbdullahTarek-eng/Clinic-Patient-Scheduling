@@ -7,37 +7,46 @@
 #include "Doctor.h"
 #include "Event.h"
 
-class FileManager
-{
+class SimulationEngine;
+
+class FileManager {
 private:
-    int numBranches;
-    int setupDuration;
-    int wrapupDuration;
-    int seniorPerTest;
-    int juniorPerTest;
-    int autoEscalationLimit;
+	int totalPatients;
+	int totalRegularPatients;
+	int totalEmergencyPatients;
+	int numBranches;
+	int setupDuration;
+	int wrapupDuration;
+	int seniorPerTest;
+	int juniorPerTest;
+	int autoEscalationLimit;
 
-    LinkedList<Branch*> branches;
-    LinkedQueue<Event*> events;
+	LinkedList<Branch*> branches;
+	LinkedQueue<Event*> events;
 
-    int nextDoctorId; 
+	int nextDoctorId;
 
-    Branch* findBranchByNumber(int number) const;
+	int** distanceTable;
+
+	Branch* findBranchByNumber(int number)const;
 
 public:
-    FileManager();
-    ~FileManager();
-    // Reads the whole input file and fills branches/events/constants.
-    // Returns false if the file could not be opened.
-    bool loadFile(const std::string& fileName);
+	FileManager();
+	~FileManager();
 
-    int getSetupDuration() const;
-    int getWrapupDuration() const;
-    int getSeniorPerTest() const;
-    int getJuniorPerTest() const;
-    int getAutoEscalationLimit() const;
-    int getNumBranches() const;
+	bool loadFile(const std::string& fileName);
+	bool writeOutput(const std::string& fileName, const SimulationEngine& engine)const;
 
-    LinkedList<Branch*>* getBranches();
-    LinkedQueue<Event*>* getEvents();
+	int getSetupDuration()const;
+	int getWrapupDuration()const;
+	int getSeniorPerTest()const;
+	int getJuniorPerTest()const;
+	int getAutoEscalationLimit()const;
+	int getNumBranches()const;
+
+	bool hasDistanceTable()const;
+	int getDistance(int fromBranch, int toBranch)const;
+
+	LinkedList<Branch*>* getBranches();
+	LinkedQueue<Event*>* getEvents();
 };

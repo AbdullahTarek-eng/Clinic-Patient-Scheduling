@@ -7,18 +7,15 @@
 #include "Scheduler.h"
 #include "RegularPatientManager.h"
 
-class EventProcessor
-{
+class EventProcessor {
 private:
     LinkedQueue<Event*>* eventQueue;
     Scheduler* scheduler;
     RegularPatientManager* regularManager;
 
-    // Keeps every Patient we create so Leave/Urgent events (which only
-    // carry an ID) can find the matching Patient object later.
     LinkedList<Patient*> allPatients;
 
-    Patient* findPatientById(int id) const;
+    Patient* findPatientById(int id)const;
 
     void handleCheckIn(CheckInEvent* e);
     void handleLeave(LeaveEvent* e);

@@ -116,11 +116,11 @@
     <ClInclude Include="EventProcessor.h">
       <Filter>Header Files\EventManagement</Filter>
     </ClInclude>
-    <ClInclude Include="RegularPatientManager.h">
-      <Filter>Header Files\Entities</Filter>
-    </ClInclude>
     <ClInclude Include="GUI.h">
       <Filter>Header Files\IO</Filter>
+    </ClInclude>
+    <ClInclude Include="RegularPatientManager.h">
+      <Filter>Header Files\Entities</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
